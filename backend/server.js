@@ -8,7 +8,8 @@ const cors = require('cors');
 const allowedOrigins = [
   'http://localhost:5500',
   'http://127.0.0.1:5500',
-  'https://glowing-cuchufli-4f0f97.netlify.app'
+  'https://glowing-cuchufli-4f0f97.netlify.app',
+  'https://starsclothings.netlify.app'
 ];
 const connectDB = require('./config/db');
 const contactRoutes = require("./routes/contactRoutes");
@@ -30,7 +31,7 @@ app.use(cors({
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
-}));
+})); 
 app.use(express.json());
 
 app.use('/api/contact', contactRoutes);

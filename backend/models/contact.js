@@ -1,5 +1,7 @@
 const mongoose = require("mongoose");
-const contactSchema = new mongoose.Schema({ //creating a schema that says a contact message must have this fields. (The blueprint of what a contactmessage should contain).
+const Schema = mongoose.Schema;
+
+const contactSchema = new Schema({ //creating a schema that says a contact message must have this fields. (The blueprint of what a contactmessage should contain).
     name: {
         type: String,
         required: true
@@ -18,6 +20,7 @@ const contactSchema = new mongoose.Schema({ //creating a schema that says a cont
     },
     status: {
         type: String,
+        enum: ["new", "read", "replied"],
         default: "new"
     }
 },
@@ -26,6 +29,6 @@ const contactSchema = new mongoose.Schema({ //creating a schema that says a cont
     }
 );
 
-const contact = mongoose.model("Contact", contactSchema);  //Mongoose create a model called Contact using the rules in contactSchema. (Contact is the mongoose model my application uses to interact with Mongodb's contact data).
+const Contact = mongoose.model("Contact", contactSchema);  //Mongoose create a model called Contact using the rules in contactSchema. (Contact is the mongoose model my application uses to interact with Mongodb's contact data).
 
-module.exports = contact;
+module.exports = Contact;

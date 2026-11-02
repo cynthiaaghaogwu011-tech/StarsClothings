@@ -6,4 +6,15 @@ const loginLimiter = rateLimit({
     message: { message: "Too many login attempts. Please try again after later." },
 });
 
-module.exports = loginLimiter;
+const orderLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,   // 15 minutes
+    max: 20,                    // 20 order attempts per IP in that window
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many order attempts. Please try again later." }
+});
+
+module.exports = {
+    loginLimiter,
+    orderLimiter
+};

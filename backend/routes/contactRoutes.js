@@ -6,14 +6,14 @@ const {
     submitContact,
     getContacts,
     deleteContact,
-    updateContact,
-    sendReply
+    updateContactStatus,
+    sendReply,
 } = require("../controllers/contactController.js");
 
 router.post("/", contactValidationRules, handleValidationErrors, submitContact);  //When a post req comes to /( a path inside this router), hand it over to submitContact.
 router.post("/reply", protectAdmin, sendReply);
 router.get("/", protectAdmin, getContacts);  
-router.put("/:id", protectAdmin, updateContact);
+router.put("/:id", protectAdmin, updateContactStatus);
 router.delete("/:id", protectAdmin, deleteContact);
 
 module.exports = router; 
