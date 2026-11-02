@@ -1,4 +1,4 @@
-const Contact = require("../models/Contact"); //Import the mongoose Model that acts as an interface between the application and the database.
+const Contact = require("../models/contact.js"); //Import the mongoose Model that acts as an interface between the application and the database.
 const { Resend } = require("resend");
 const resend = new Resend(process.env.RESEND_API_KEY);
 
