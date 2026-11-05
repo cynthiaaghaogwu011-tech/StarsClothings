@@ -93,3 +93,12 @@ if (checkoutBtn) {
         window.location.href = "checkout.html";
     });
 }
+document.querySelectorAll(".search-form").forEach(form => {
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const term = form.querySelector(".search-input").value.trim();
+        window.location.href = term
+            ? `shop.html?search=${encodeURIComponent(term)}`
+            : "shop.html";
+    });
+});

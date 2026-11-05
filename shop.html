@@ -49,12 +49,14 @@
                 <!-- Right: Utilities (Search & Icons) -->
                 <div class="flex items-center space-x-6">
                     <!-- Elegant Search Input (Desktop) -->
-                    <div class="hidden md:flex items-center space-x-2 border-b border-zinc-300 pb-1 w-48">
-                        <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
-                        </svg>
-                        <input type="text" placeholder="SEARCH" class="bg-transparent text-[10px] tracking-widest placeholder-zinc-400 focus:outline-none w-full uppercase">
-                    </div>
+                    <form class="search-form hidden md:flex items-center space-x-2 border-b border-zinc-300 pb-1 w-48">
+                        <button type="submit" aria-label="Search">
+                            <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
+                            </svg>
+                        </button>
+                        <input type="text" placeholder="SEARCH" class="search-input bg-transparent text-[10px] tracking-widest placeholder-zinc-400 focus:outline-none w-full uppercase">
+                    </form>
 
                     <!-- Profile -->
                     <a href="#" class="text-zinc-800 hover:text-black transition-colors" aria-label="Profile">
@@ -64,11 +66,11 @@
                     </a>
 
                     <!-- Bag (With item badge) -->
-                    <a id="cartCount" href="cart.html" class="relative hover:opacity-70 transition-opacity" aria-label="Shopping Bag">
+                    <a href="cart.html" class="relative hover:opacity-70 transition-opacity" aria-label="Shopping Bag">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1,0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0,1-1.12-1.243l1.264-12A1.125 1.125 0 0,1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Zm7.5 0a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Z" />
                         </svg>
-                        <span id="cartCount" class="absolute -top-6 -right-3 bg-red-500 text-white rounded-full text-xs px-1 py-1"> 0 </span>
+                        <span id="cartCountbadge" class="absolute -top-6 -right-3 bg-red-500 text-white rounded-full text-xs px-1 py-1"> 0 </span>
                     </a>
 
                     <!-- Mobile Menu & Filter Toggle -->
@@ -88,12 +90,14 @@
             <a href="contact.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">Contact</a>
             <a href="about.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">About Us</a>
             <!-- Mobile Search -->
-            <div class="flex items-center space-x-2 border-b border-zinc-300 pb-1 pt-2">
-                <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
-                </svg>
-                <input type="text" placeholder="SEARCH" class="bg-transparent text-[10px] tracking-widest placeholder-zinc-400 focus:outline-none w-full uppercase">
-            </div>
+            <form class="search-form flex items-center space-x-2 border-b border-zinc-300 pb-1 pt-2">
+                <button type="submit" aria-label="Search">
+                    <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.602 10.602Z" />
+                    </svg>
+                </button>
+                <input type="text" placeholder="SEARCH" class="search-input bg-transparent text-[10px] tracking-widest placeholder-zinc-400 focus:outline-none w-full uppercase">
+            </form>
         </div>
     </header>
 
@@ -349,30 +353,65 @@
         });
 
         async function loadShopProducts() {
-            try {
-                const response = await fetch(`${API_BASE}/api/products`);
-                const result = await response.json();
-                const products = result.data;
-                console.log(products);
-                const productGrid = document.getElementById("product-grid");
-                productGrid.innerHTML = products.map(product => `
-                <div>
-                    <a href="product.html?id=${product._id}">
-                        <div class="aspect-[3/4] bg-neutral-100 overflow-hidden mb-3">
-                            <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover">
-                        </div>
-                    </a>
-                    <div class="space-y-1">
-                        <h2 class="text-[10px] tracking-widest text-[#111111] uppercase font-bold leading-tight">${product.name}</h2>
-                        <p class="text-[10px] tracking-widest text-zinc-500 font-bold">₦${product.price ? product.price.toLocaleString() : "N/A"}</p>
-                    </div>
-                </div>
-            `).join("");
-            } catch (error) {
-                console.error("LOAD PRODUCTS ERROR:", error);
-            }
+    const params = new URLSearchParams(window.location.search);
+    const search = (params.get("search") || "").trim();
+    const productGrid = document.getElementById("product-grid");
+
+    document.querySelectorAll(".search-input").forEach(input => {
+        input.value = search;
+    });
+
+    productGrid.innerHTML = "";
+    const loading = document.createElement("p");
+    loading.className = "col-span-full text-xs tracking-widest uppercase text-zinc-500";
+    loading.textContent = "Loading products...";
+    productGrid.appendChild(loading);
+
+    try {
+        const url = search
+            ? `${API_BASE}/api/products?search=${encodeURIComponent(search)}`
+            : `${API_BASE}/api/products`;
+        const response = await fetch(url);
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Request failed");
         }
-        loadShopProducts();
+        const products = result.data || [];
+
+        if (products.length === 0) {
+            productGrid.innerHTML = "";
+            const empty = document.createElement("p");
+            empty.className = "col-span-full text-xs tracking-widest uppercase text-zinc-500";
+            empty.textContent = search
+                ? `No products found for "${search}".`
+                : "No products available yet.";
+            productGrid.appendChild(empty);
+            return;
+        }
+
+        productGrid.innerHTML = products.map(product => `
+            <div>
+                <a href="product.html?id=${product._id}">
+                    <div class="aspect-[3/4] bg-neutral-100 overflow-hidden mb-3">
+                        <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover">
+                    </div>
+                </a>
+                <div class="space-y-1">
+                    <h2 class="text-[10px] tracking-widest text-[#111111] uppercase font-bold leading-tight">${product.name}</h2>
+                    <p class="text-[10px] tracking-widest text-zinc-500 font-bold">₦${product.price ? product.price.toLocaleString() : "N/A"}</p>
+                </div>
+            </div>
+        `).join("");
+    } catch (error) {
+        console.error("LOAD PRODUCTS ERROR:", error);
+        productGrid.innerHTML = "";
+        const err = document.createElement("p");
+        err.className = "col-span-full text-xs text-red-600";
+        err.textContent = "Could not load products. Please refresh the page.";
+        productGrid.appendChild(err);
+    }
+}
+loadShopProducts();
     </script>
     <script src="product.js"></script>
     <script src="cart.js"></script>
