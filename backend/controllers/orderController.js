@@ -9,12 +9,30 @@ const generateOrderNumber = () =>
 const createOrder = async (req, res) => {
     try {
         const { fullName, email, phone, address, items } = req.body;
+        
+        const isText = (v) => typeof v === "string";
+        if (![fullName, email, phone, address].every(isText)) {
+            return res.status(400).json({ success: false, message: "Invalid customer details" });
+        }
+        const name = fullName.trim();
+        const mail = email.trim();
+        const tel = phone.trim().replace(/[\s-()]/g, "");
+        const addr = address.trim();
 
-        if (!fullName || !email || !phone || !address) {
+        if (!name || !mail || !tel || !addr) {
             return res.status(400).json({ success: false, message: "Please fill in all customer details" });
         }
-        if (!Array.isArray(items) || items.length === 0) {
-            return res.status(400).json({ success: false, message: "Your cart is empty" });
+        if (name.length < 3 || name.length > 100) {
+            return res.status(400).json({ success: false, message: "Please enter a valid full name" });
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || mail.length > 100) {
+            return res.status(400).json({ success: false, message: "Please enter a valid email address" });
+        }
+        if (!/^\+?\d{7,15}$/.test(tel)) {
+            return res.status(400).json({ success: false, message: "Please enter a valid phone number (you can include your country code, e.g. +234...)" });
+        }
+        if (addr.length < 10 || addr.length > 300) {
+            return res.status(400).json({ success: false, message: "Please enter a valid delivery address" });
         }
 
         const orderItems = [];
@@ -51,7 +69,10 @@ const createOrder = async (req, res) => {
         }
 
         const order = await Order.create({
-            fullName, email, phone, address,
+            fullName: name,
+            email: mail,
+            phone: tel,
+            address: addr,
             items: orderItems,
             totalAmount,
             orderNumber: generateOrderNumber()
@@ -65,6 +86,7 @@ const createOrder = async (req, res) => {
         console.error("CREATE ORDER ERROR:", error);
         res.status(500).json({ success: false, message: "Server error" });
     }
+    
 };
 
 // GET /api/orders (admin only)

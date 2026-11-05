@@ -36,9 +36,10 @@
                 
                 <!-- Left: Navigation (Desktop) -->
                 <nav class="hidden lg:flex space-x-6 text-[10px] tracking-superwide uppercase">
-                    <a href="shop.html" class="text-zinc-500 hover:text-black transition-colors">Collections</a>
-                    <a href="shop.html" class="text-zinc-500 hover:text-black transition-colors">Women</a>
-                    <a href="shop.html" class="text-zinc-500 hover:text-black transition-colors">Accessories</a>
+                    <a href="index.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">home</a>
+                    <a href="shop.html" class="text-black border-b border-black transition-colors">Shop</a>
+                    <a href="contact.html" class="text-zinc-500 hover:text-black transition-colors">Contact</a>
+                    <a href="about.html" class="text-zinc-500 hover:text-black transition-colors">About Us</a>
                 </nav>
 
                 <!-- Mobile Left hamburger placeholder -->
@@ -73,9 +74,10 @@
         </div>
         <!-- Mobile Navigation Menu Dropdown -->
         <div id="mobile-nav-menu" class="hidden lg:hidden bg-[#f7f7f7] border-b border-zinc-200 px-6 py-4 space-y-3">
-            <a href="shop.html" class="block text-[10px] tracking-superwide uppercase text-black font-semibold">Collections</a>
-            <a href="shop.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500">Women</a>
-            <a href="shop.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500">Accessories</a>
+            <a href="index.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">home</a>
+            <a href="shop.html" class="block text-[10px] tracking-superwide uppercase text-black font-semibold">Shop</a>
+            <a href="contact.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">Contact</a>
+            <a href="about.html" class="block text-[10px] tracking-superwide uppercase text-zinc-500 hover:text-black">About Us</a>
         </div>
     </header>
     <!-- Main Content Grid -->
@@ -84,24 +86,14 @@
             <!-- LEFT COLUMN: Product Images Gallery -->
             <div class="lg:col-span-7 space-y-4">
                 <!-- Large Active Image -->
-                <a href="product.html?id=1">
-                    <div class="aspect-[4/5] bg-neutral-100 overflow-hidden">
-                        <img id="main-product-image" src="assets/images/IMG_3160.jpg" alt="Red Dress - Active view" class="w-full h-full object-cover transition-opacity duration-300">
-                    </div>
-                </a>
-                <!-- Thumbnail Row -->
-                <div class="grid grid-cols-4 gap-3" id="thumbnail-row">
-                    <button class="thumbnail-btn aspect-square border-2 border-black overflow-hidden" onclick="changeImage('assets/images/IMG_3161.jpg', this)">
-                        <img  src="assets/images/IMG_3161.jpg" alt="View 1" class="w-full h-full object-cover">
-                    </button>
-                    <button class="thumbnail-btn aspect-square border border-transparent overflow-hidden hover:border-zinc-300" onclick="changeImage('assets/images/IMG_3162.jpg', this)">
-                        <img src="assets/images/IMG_3162.jpg" alt="View 2" class="w-full h-full object-cover">
-                    </button>
-                    <button class="thumbnail-btn aspect-square border border-transparent overflow-hidden hover:border-zinc-300" onclick="changeImage('assets/images/IMG_3160.jpg', this)">
-                        <img src="assets/images/IMG_3160.jpg" alt="View 3" class="w-full h-full object-cover">
-                    </button>
+                <div class="aspect-[4/5] bg-neutral-100 overflow-hidden">
+                    <img id="main-product-image" src="" alt="Product image" class="w-full h-full object-cover transition-opacity duration-300">
                 </div>
+                <!-- Thumbnail Row (filled by product.js) -->
+                <div class="grid grid-cols-4 gap-3" id="thumbnail-row"></div>
             </div>
+        </div>
+    </main>
             <!-- RIGHT COLUMN: Configuration & Purchase Details -->
             <div class="lg:col-span-5 space-y-8">
                 <div>
@@ -109,36 +101,25 @@
                     <span id="productCategory" class="text-[9px] tracking-superwide text-zinc-400 uppercase font-medium"></span>
                     <!-- Product title -->
                     <h1 id="productName" class="text-2xl md:text-3xl font-light text-[#111111] mt-1 leading-tight tracking-wide">
-                        Red Dress
+                        Loading...
                     </h1>
                     <!-- Price label -->
-                    <p id="productPrice" class="text-lg font-light text-zinc-800 mt-2">$85.00</p>
+                    <p id="productPrice" class="text-lg font-light text-zinc-800 mt-2"></p>
                 </div>
 
                 <!-- Product short introduction text -->
-                <p id="productDescription" class="text-xs text-zinc-600 leading-relaxed font-light">
-                    A premium, ultra-dense 500GSM cotton fleece hoodie with dropped shoulders and a boxy silhouette. Engineered for the modern urban landscape.
-                </p>
+                <p id="productDescription" class="text-xs text-zinc-600 leading-relaxed font-light"></p>
 
-                <!-- Color Options Selection -->
+                <!-- Color Options -->
                 <div class="space-y-3">
-                    <span class="text-[9px] tracking-superwide text-zinc-500 uppercase font-semibold">Color: Black</span>
-                    <div class="flex space-x-3.5">
-                        <button class="w-6 h-6 rounded-full bg-black ring-2 ring-offset-2 ring-black" aria-label="Color Black"></button>
-                        <button class="w-6 h-6 rounded-full bg-zinc-400 hover:scale-105 transition-transform" aria-label="Color Charcoal"></button>
-                        <button class="w-6 h-6 rounded-full bg-stone-200 hover:scale-105 transition-transform" aria-label="Color White"></button>
-                    </div>
+                    <span id="colorLabel" class="text-[9px] tracking-superwide text-zinc-500 uppercase font-semibold">Select Color</span>
+                    <div id="colorOptions" class="flex space-x-3.5"></div>
                 </div>
 
-                <!-- Size Options Selectors Grid -->
+                <!-- Size Options -->
                 <div class="space-y-3">
                     <span class="text-[9px] tracking-superwide text-zinc-500 uppercase font-semibold">Select Size</span>
-                    <div class="grid grid-cols-4 gap-2.5 max-w-sm">
-                        <button class="bg-black border border-black text-white py-3 text-[10px] tracking-widest uppercase font-medium">S</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[10px] tracking-widest uppercase transition-colors">M</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[10px] tracking-widest uppercase transition-colors">L</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[10px] tracking-widest uppercase transition-colors">XL</button>
-                    </div>
+                    <div id="sizeOptions" class="grid grid-cols-4 gap-2.5 max-w-sm"></div>
                 </div>
 
                 <!-- Call to Action (CTA) Button -->

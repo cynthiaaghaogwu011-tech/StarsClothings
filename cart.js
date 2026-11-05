@@ -5,27 +5,29 @@ const cartTotal = document.getElementById("cartTotal");
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 //display the items
 function displayCart() {
-     if (!cartItems || !cartTotal) {
+    if (!cartItems || !cartTotal) {
         return;
     }
     cartItems.innerHTML = "";
     let total = 0;
-    cart.forEach(item => {
-        total += item.price * item.quantity;
+    cart.forEach((item, index) => {
+        const price = Number(item.price);
+        total += price * Number(item.quantity);
         cartItems.innerHTML += `
             <div class="flex items-center gap-6 bg-white p-4 rounded-lg shadow mb-4">
                 <img src="${item.images[0]}" class="w-24 h-24 object-cover rounded">
                 <div class="flex-1">
                     <h2 class="text-xl font-bold">${item.name}</h2>
-                    <p>#${item.price.toLocaleString()}</p>
+                    <p class="text-sm text-zinc-500">Size: ${item.size || "-"} | Color: ${item.color || "-"}</p>
+                    <p>#${price.toLocaleString()}</p>
                     <div class="flex items-center gap-3 mt-2">
-                        <button onclick="changeQuantity('${item._id}', -1)" class="px-3 py-1 border rounded hover:bg-zinc-100">−</button>
+                        <button onclick="changeQuantity(${index}, -1)" class="px-3 py-1 border rounded hover:bg-zinc-100">−</button>
                         <span>${item.quantity}</span>
-                        <button onclick="changeQuantity('${item._id}', 1)" class="px-3 py-1 border rounded hover:bg-zinc-100">+</button>
+                        <button onclick="changeQuantity(${index}, 1)" class="px-3 py-1 border rounded hover:bg-zinc-100">+</button>
                     </div>
                 </div>
                 <button
-                    onclick="removeItem('${item._id}')"
+                    onclick="removeItem(${index})"
                     class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
                     Remove
                 </button>
@@ -34,25 +36,21 @@ function displayCart() {
     });
     cartTotal.textContent = "#" + total.toLocaleString();
 }
-
-function changeQuantity(id, delta) {
-    const item = cart.find(item => item._id === id);
+function changeQuantity(index, delta) {
+    const item = cart[index];
     if (!item) return;
     item.quantity += delta;
     if (item.quantity <= 0) {
-        cart = cart.filter(item => item._id !== id);
+        cart.splice(index, 1);
     }
     localStorage.setItem("cart", JSON.stringify(cart));
     displayCart();
     updateCartCount();
 }
 
-function removeItem(id) {
-    // Remove the matching item
-    cart = cart.filter(item => item._id !== id);
-    // Save updated cart
+function removeItem(index) {
+    cart.splice(index, 1);
     localStorage.setItem("cart", JSON.stringify(cart));
-    // Update the page
     displayCart();
     updateCartCount();
 }

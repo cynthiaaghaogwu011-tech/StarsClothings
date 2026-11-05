@@ -1,4 +1,31 @@
 //Read URL
+let selectedSize = null;
+let selectedColor = null;
+
+function renderOptions(product) {
+    const sizeBox = document.getElementById("sizeOptions");
+    const colorBox = document.getElementById("colorOptions");
+    sizeBox.innerHTML = (product.sizes || []).map(s =>
+        `<button type="button" data-size="${s}"
+            class="size-btn border border-zinc-200 bg-white hover:border-black py-3 text-[10px] tracking-widest uppercase transition-colors">${s}</button>`
+    ).join("");
+
+    const colors = (product.colors || []).filter(c => c && c.trim() !== "");
+    const colorSection = colorBox.closest(".space-y-3");
+    if (colors.length === 0) {
+        colorSection.classList.add("hidden");
+        colorBox.innerHTML = "";
+    } else {
+        colorSection.classList.remove("hidden");
+        colorBox.innerHTML = colors.map(c => {
+            const valid = CSS.supports("color", c);
+            const style = valid ? `background-color:${c}` : "background-color:#a1a1aa";
+            return `<button type="button" data-color="${c}" title="${c}" aria-label="Color ${c}"
+                class="color-btn w-6 h-6 rounded-full border border-zinc-300 hover:scale-105 transition-transform"
+                style="${style}"></button>`;
+        }).join("");
+    }
+}
 if (document.getElementById("productName")) {
     (async function () {
         const params = new URLSearchParams(window.location.search);
@@ -31,16 +58,55 @@ if (document.getElementById("productName")) {
                 button.onclick = () => changeImage(imgSrc, button);
                 thumbnailRow.appendChild(button);
             });
+            // Size and color options
+            renderOptions(product);
+
+            document.getElementById("sizeOptions").addEventListener("click", (e) => {
+                const btn = e.target.closest(".size-btn");
+                if (!btn) return;
+                selectedSize = btn.dataset.size;
+                document.querySelectorAll(".size-btn").forEach(b => {
+                    b.classList.remove("bg-black", "text-white", "border-black");
+                });
+                btn.classList.add("bg-black", "text-white", "border-black");
+            });
+
+            document.getElementById("colorOptions").addEventListener("click", (e) => {
+                const btn = e.target.closest(".color-btn");
+                if (!btn) return;
+                selectedColor = btn.dataset.color;
+                document.querySelectorAll(".color-btn").forEach(b => {
+                    b.classList.remove("ring-2", "ring-offset-2", "ring-black");
+                });
+                btn.classList.add("ring-2", "ring-offset-2", "ring-black");
+                document.getElementById("colorLabel").textContent = "Color: " + selectedColor;
+            });
 
             // Add to Cart
             document.getElementById("addToCart").addEventListener("click", () => {
+                if (!selectedSize) {
+                    showCartMessage("Please select a size.");
+                    return;
+                }
+                const realColors = (product.colors || []).filter(c => c && c.trim() !== "");
+                if (realColors.length > 0 && !selectedColor) {
+                    showCartMessage("Please select a color.");
+                    return;
+                }
                 let cart = JSON.parse(localStorage.getItem("cart")) || [];
-                const existingItem = cart.find(item => item._id === product._id);
+                const existingItem = cart.find(item =>
+                    item._id === product._id &&
+                    item.size === selectedSize &&
+                    item.color === selectedColor
+                );
                 if (existingItem) {
                     existingItem.quantity++;
                 } else {
                     cart.push({
                         ...product,
+                        price: Number(product.price),
+                        size: selectedSize,
+                        color: selectedColor,
                         quantity: 1
                     });
                 }
