@@ -27,7 +27,6 @@ const getProducts = async (req, res) => {
         }
         res.status(500).json({
             message: "Failed to retrieve products.",
-            error: error.message
         });
     }
 };
@@ -46,7 +45,6 @@ const createProduct = async (req, res) => {
         }
         res.status(500).json({
             message: "Failed to create product.",
-            error: error.message
         });
     }
 };

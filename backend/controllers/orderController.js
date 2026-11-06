@@ -52,10 +52,15 @@ const createOrder = async (req, res) => {
             if (!item.size || !product.sizes.includes(item.size)) {
                 return res.status(400).json({ success: false, message: `Please choose a valid size for ${product.name}` });
             }
-            if (product.stock < quantity) {
-                return res.status(400).json({ success: false, message: `Not enough stock for ${product.name}` });
+            if (item.color !== undefined && item.color !== null && item.color !== "") {
+                const colors = (product.colors || []).map(c => String(c).trim());
+                if (typeof item.color !== "string" || !colors.includes(item.color)) {
+                    return res.status(400).json({ success: false, message: `Invalid color for ${product.name}` });
+                }
             }
-
+            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+                return res.status(400).json({ success: false, message: "Invalid quantity" });
+            }
             orderItems.push({
                 productId: product._id,
                 name: product.name,

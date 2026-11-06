@@ -1,20 +1,27 @@
-const rateLimit = require("express-rate-limit"); //Rate limiting is a technique used to control the amount of incoming requests to a server withnin a specific time frame.
+const rateLimit = require("express-rate-limit");
+
+const orderLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many requests. Please try again later." }
+});
+
+const contactLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many messages. Please try again later." }
+});
 
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 5,
-    message: { message: "Too many login attempts. Please try again after later." },
-});
-
-const orderLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,   // 15 minutes
-    max: 20,                    // 20 order attempts per IP in that window
+    max: 10,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { success: false, message: "Too many order attempts. Please try again later." }
+    message: { success: false, message: "Too many login attempts. Please try again later." }
 });
 
-module.exports = {
-    loginLimiter,
-    orderLimiter
-};
+module.exports = { orderLimiter, contactLimiter, loginLimiter };

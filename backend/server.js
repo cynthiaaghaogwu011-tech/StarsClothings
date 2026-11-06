@@ -17,6 +17,8 @@ const productRoutes = require('./routes/productRoutes');
 const adminRoutes = require('./routes/adminRoutes.js');
 const orderRoutes = require('./routes/orderRoutes');
 const helmet = require("helmet"); //Helmet is a collection of middleware functions that help secure my Express application by settling various HTTP headers. 
+const paymentRoutes = require("./routes/paymentRoutes");
+const { orderLimiter, contactLimiter } = require("./middleware/rateLimiter.js");
 
 const app = express();
 app.set("trust proxy", 1);
@@ -32,12 +34,31 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 })); 
-app.use(express.json());
+// raw body for the webhook ONLY, before express.json()
+app.use("/api/payments/webhook", express.raw({ type: "application/json" }));
+app.use(express.json({ limit: "20kb"}));
 
+// check this path matches my login route
+app.post("/api/orders", orderLimiter);     
+app.use("/api/payments/initialize", orderLimiter);
+app.use("/api/payments/verify", orderLimiter);    
+app.use("/api/contact", contactLimiter);
+
+app.use("/api/payments", paymentRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/admin', adminRoutes);
+app.use(["/api/orders", "/api/payments"], (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
 app.use('/api/orders', orderRoutes);
+app.use((err, req, res, next) => {
+    console.error("UNHANDLED ERROR:", err.message);
+    const status = err.message === "Not allowed by CORS" ? 403 : 500;
+    res.status(status).json({ success: false, message: "Request failed" });
+});
+
 const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
