@@ -1,65 +1,80 @@
 # StarsClothings
 
-StarsClothings is a modern fashion e-commerce website built with HTML, Tailwind CSS, and JavaScript. It provides a clean and responsive shopping experience where users can browse products, view product details, add items to their cart, and complete checkout.
+StarsClothings is a fashion e-commerce website I built to make shopping for clothes online easier. Customers can browse products, check product details, add items to their cart and place orders through the checkout page.
+
+The project uses HTML, Tailwind CSS and JavaScript on the frontend, with Node.js and Express.js handling the backend. I use MongoDB to store and manage products, shopping carts, customer orders and messages.
+
+## Live Links
+
+- **Website:** https://glowing-cuchufli-4f0f97.netlify.app
+- **Backend:** https://starsclothings.onrender.com
 
 ## Features
 
-- Responsive design
-- Home page with featured collections
-- Shop page
-- Product details page
-- Shopping cart
-- Checkout page
-- Search functionality
-- Local Storage cart persistence
-- Mobile-friendly navigation
+- Responsive homepage and product pages.
+- Product listing and search.
+- Individual product details.
+- Shopping cart.
+- Checkout and order placement.
+- Payment gateway integration.
+- Order management.
+- Customer messages and enquiries.
+- MongoDB database for storing application data.
 
-## Technologies Used
+## Built With
 
 - HTML5
 - Tailwind CSS
 - JavaScript
-- Local Storage API
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcrypt
+- Helmet
+- Express Validator
+- Resend
 
-## Project Structure
+## How to Run Locally
 
-```
-StarsClothings/
-│
-├── assets/
-│   ├── images/
-│   ├── css/
-│   └── js/
-│
-├── index.html
-├── shop.html
-├── product.html
-├── cart.html
-├── checkout.html
-├── success.html
-└── README.md
-```
-
-## Getting Started
-
-1. Clone the repository:
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/cynthiaaghaogwu011-tech/StarsClothings.git
 ```
 
-2. Open the project folder.
+**2. Navigate into the project folder**
 
-3. Open `index.html` in your browser or use the VS Code Live Server extension.
+```bash
+cd StarsClothings
+```
 
-## Future Improvements
+**3. Install the backend dependencies**
 
-- User authentication
-- Wishlist functionality
-- Product filtering and sorting
-- Payment gateway integration
-- Order history
-- Admin dashboard
+Navigate to the backend folder and run:
+
+```bash
+npm install
+```
+
+**4. Set up your environment variables**
+
+Create a `.env` file in the backend folder and add the required configuration values, including your MongoDB connection string and payment gateway credentials.
+
+Do not upload your `.env` file to GitHub.
+
+**5. Start the backend server**
+
+Use the start or development command configured in `package.json`.
+
+**6. Run the frontend**
+
+Open the frontend using VS Code Live Server.
+
+## Deployment
+
+The frontend is deployed on Netlify, and the backend is hosted on Render. MongoDB is used for the application's database.
 
 ## Author
 
