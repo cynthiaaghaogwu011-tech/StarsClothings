@@ -45,30 +45,40 @@ if (placeOrderBtn) {
             color: item.color,
             quantity: item.quantity
         }));
-        const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const orderNumber = "#" + Date.now();
-        try {
+                try {
             placeOrderBtn.disabled = true;
             placeOrderBtn.textContent = "Placing order...";
+
             const payload = { fullName, email, phone, address, items };
-            console.log("PAYLOAD:", JSON.stringify(payload, null, 2));
             const response = await fetch(`${API_BASE}/api/orders`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ fullName, email, phone, address, items, totalAmount, orderNumber })
+                body: JSON.stringify(payload)
             });
             if (!response.ok) {
                 const err = await response.json();
                 throw new Error(err.message || "Order failed");
             }
             const result = await response.json();
-            localStorage.setItem("orderNumber",
-            result.data.orderNumber);
-            localStorage.removeItem("cart");
-            window.location.href = "success.html";
+            const orderNumber = result.data.orderNumber;
+
+            placeOrderBtn.textContent = "Redirecting to payment...";
+            const payResponse = await fetch(`${API_BASE}/api/payments/initialize`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderNumber })
+            });
+            const payResult = await payResponse.json();
+            if (!payResponse.ok || !payResult.authorization_url) {
+                throw new Error(payResult.message || "Could not start payment");
+            }
+
+            localStorage.setItem("orderNumber", orderNumber);
+            window.location.href = payResult.authorization_url;
         } catch (error) {
             console.error("PLACE ORDER ERROR:", error);
-            showCartMessage("Something went wrong placing your order. Please try again.");
+            const known = error.message && error.message !== "Failed to fetch";
+            showCartMessage(known ? error.message : "Something went wrong placing your order. Please try again.");
             placeOrderBtn.disabled = false;
             placeOrderBtn.textContent = "Place Order";
         }

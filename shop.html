@@ -131,104 +131,38 @@
                     </button>
                 </div>
 
-                <!-- Sort By Category -->
+                <!-- Category -->
                 <div>
                     <h3 class="text-xs font-medium tracking-[0.15em] text-zinc-900 uppercase">Filters</h3>
                     <p class="text-[9px] tracking-widest text-zinc-400 uppercase mt-1 mb-4">Sort by Category</p>
-                    <ul class="space-y-4 text-[10px] tracking-widest uppercase text-zinc-500">
-                        <li class="flex items-center justify-between text-black font-semibold cursor-pointer">
-                            <span class="flex items-center">
-                                <!-- Ready to Wear Icon SVG -->
-                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 7.5v.008H13.5V7.5h-.75Zm0 2.25v.008H13.5v-.008h-.75Zm0-4.5V5.25h.75V5.25h-.75ZM3 21h18M3 7.5v13.5M3 7.5V5.25m0 2.25h9M3 5.25h9" />
-                                </svg>
-                                Ready to Wear
-                            </span>
-                        </li>
-                        <li class="flex items-center justify-between hover:text-black transition-colors cursor-pointer">
-                            <span class="flex items-center">
-                                <!-- Dinner Dress Icon SVG -->
-                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 0c2.485 0 4.5 4.03 4.5 9s-2.015 9-4.5 9" />
-                                </svg>
-                                Dinner Dress
-                            </span>
-                        </li>
-                        <li class="flex items-center justify-between hover:text-black transition-colors cursor-pointer">
-                            <span class="flex items-center">
-                                <!-- Custom Design Icon SVG -->
-                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                                </svg>
-                                Custom Design
-                            </span>
-                        </li>
-                        <li class="flex items-center justify-between hover:text-black transition-colors cursor-pointer">
-                            <span class="flex items-center">
-                                <!-- Accessories Icon SVG -->
-                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c-1.127.35-2.15.981-2.98 1.812l-1.68 1.68a.75.75 0 0 0 1.06 1.06l1.68-1.68c.55-.55 1.22-.97 1.95-1.21V3.5ZM16.5 10.5h1.5a.75.75 0 0 1 .75.75V15h-3v-4.5ZM18.75 16.5h1.5a.75.75 0 0 1 .75.75V18h-3v-1.5ZM4.5 18v1.5a.75.75 0 0 0 .75.75h1.5a.75.75 0 0 0 .75-.75V18h-3ZM9 18v1.5a.75.75 0 0 0 .75.75h1.5a.75.75 0 0 0 .75-.75V18H9ZM13.5 18v1.5a.75.75 0 0 0 .75.75h1.5a.75.75 0 0 0 .75-.75V18h-3Z" />
-                                </svg>
-                                Accessories
-                            </span>
-                        </li>
-                        <li class="flex items-center justify-between hover:text-black transition-colors cursor-pointer">
-                            <span class="flex items-center text-red-600 font-semibold">
-                                <!-- Sale Icon SVG -->
-                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a1.125 1.125 0 0 0 1.591 0l4.318-4.318a1.125 1.125 0 0 0 0-1.591l-9.581-9.581A2.25 2.25 0 0 0 9.568 3Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
-                                </svg>
-                                Sale
-                            </span>
-                        </li>
-                    </ul>
+                        <ul id="categoryFilter" class="space-y-4 text-[10px] tracking-widest uppercase text-zinc-500"></ul>
                 </div>
-
                 <hr class="border-zinc-200">
-
                 <!-- Sizes -->
                 <div>
                     <h3 class="text-xs font-medium tracking-[0.15em] text-zinc-900 uppercase mb-4">Size</h3>
-                    <div class="grid grid-cols-4 gap-2">
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[9px] tracking-widest uppercase transition-colors">XS</button>
-                        <button class="bg-black border border-black text-white py-3 text-[9px] tracking-widest uppercase">S</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[9px] tracking-widest uppercase transition-colors">M</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[9px] tracking-widest uppercase transition-colors">L</button>
-                        <button class="border border-zinc-200 bg-white hover:border-black py-3 text-[9px] tracking-widest uppercase transition-colors">XL</button>
-                    </div>
+                    <div id="sizeFilter" class="grid grid-cols-4 gap-2"></div>
                 </div>
-
                 <hr class="border-zinc-200">
-
                 <!-- Price Range -->
                 <div>
                     <h3 class="text-xs font-medium tracking-[0.15em] text-zinc-900 uppercase mb-4">Price Range</h3>
                     <div class="space-y-2">
-                        <!-- Custom styled Range Slider -->
-                        <div class="relative pt-1">
-                            <input type="range" min="0" max="1000" value="480" class="w-full h-1 bg-zinc-300 rounded-lg appearance-none cursor-pointer accent-black">
-                        </div>
+                        <input id="priceRange" type="range" min="0" max="0" value="0" step="500" class="w-full h-1 bg-zinc-300 rounded-lg appearance-none cursor-pointer accent-black">
                         <div class="flex justify-between text-[11px] text-zinc-500 tracking-wider">
-                            <span>$0</span>
-                            <span>$1000</span>
+                            <span>₦0</span>
+                            <span id="priceValue">₦0</span>
                         </div>
                     </div>
                 </div>
-
                 <hr class="border-zinc-200">
-
                 <!-- Colors -->
                 <div>
                     <h3 class="text-xs font-medium tracking-[0.15em] text-zinc-900 uppercase mb-4">Color</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <button class="w-6 h-6 rounded-full border border-zinc-400 bg-white ring-2 ring-offset-2 ring-black" aria-label="White"></button>
-                        <button class="w-6 h-6 rounded-full bg-black" aria-label="Black"></button>
-                        <button class="w-6 h-6 rounded-full bg-zinc-300" aria-label="Light Grey"></button>
-                        <button class="w-6 h-6 rounded-full bg-zinc-500" aria-label="Dark Grey"></button>
-                        <button class="w-6 h-6 rounded-full bg-[#a39490]" aria-label="Mauve"></button>
-                    </div>
+                    <div id="colorFilter" class="flex flex-wrap gap-3"></div>
                 </div>
+                <hr class="border-zinc-200">
+                <button id="clearFilters" type="button" class="w-full border border-zinc-300 py-3 text-[10px] tracking-widest uppercase hover:border-black transition-colors">Clear filters</button>
             </aside>
 
             <!-- RIGHT COLUMN: Main Catalog -->
@@ -352,65 +286,187 @@
             filterSidebar.classList.remove('fixed', 'inset-0', 'z-50', 'bg-white', 'p-8', 'shadow-2xl');
         });
 
-        async function loadShopProducts() {
-    const params = new URLSearchParams(window.location.search);
-    const search = (params.get("search") || "").trim();
-    const productGrid = document.getElementById("product-grid");
+        let allProducts = [];
+let priceCeiling = 0;
+let currentSearch = "";
+let filterOptions = { categories: [], sizes: [], colors: [] };
+const filters = { category: "", sizes: new Set(), colors: new Set(), maxPrice: 0 };
 
+const esc = (s) => String(s).replace(/[&<>"']/g, c => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+
+function showGridMessage(text, isError = false) {
+    const grid = document.getElementById("product-grid");
+    grid.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "col-span-full text-xs tracking-widest uppercase " + (isError ? "text-red-600" : "text-zinc-500");
+    p.textContent = text;
+    grid.appendChild(p);
+}
+
+function renderGrid(list) {
+    if (list.length === 0) {
+        showGridMessage("No products match your filters.");
+        return;
+    }
+    document.getElementById("product-grid").innerHTML = list.map(product => `
+        <div>
+            <a href="product.html?id=${esc(product._id)}">
+                <div class="aspect-[3/4] bg-neutral-100 overflow-hidden mb-3">
+                    <img src="${esc((product.images && product.images[0]) || "")}" alt="${esc(product.name)}" class="w-full h-full object-cover">
+                </div>
+            </a>
+            <div class="space-y-1">
+                <h2 class="text-[10px] tracking-widest text-[#111111] uppercase font-bold leading-tight">${esc(product.name)}</h2>
+                <p class="text-[10px] tracking-widest text-zinc-500 font-bold">₦${product.price ? product.price.toLocaleString() : "N/A"}</p>
+            </div>
+        </div>
+    `).join("");
+}
+
+function applyFilters() {
+    const list = allProducts.filter(p => {
+        if (filters.category && p.category !== filters.category) return false;
+        if (filters.sizes.size > 0 && !(p.sizes || []).some(s => filters.sizes.has(s))) return false;
+        if (filters.colors.size > 0 && !(p.colors || []).some(c => filters.colors.has((c || "").trim()))) return false;
+        if ((Number(p.price) || 0) > filters.maxPrice) return false;
+        return true;
+    });
+    renderGrid(list);
+}
+
+function buildFilterOptions() {
+    const sizeOrder = ["XS", "S", "M", "L", "XL", "XXL"];
+    filterOptions.categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))].sort();
+    filterOptions.sizes = [...new Set(allProducts.flatMap(p => p.sizes || []).filter(Boolean))].sort((a, b) => {
+        const ia = sizeOrder.indexOf(a);
+        const ib = sizeOrder.indexOf(b);
+        return ((ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)) || a.localeCompare(b);
+    });
+    filterOptions.colors = [...new Set(
+        allProducts.flatMap(p => p.colors || []).map(c => (c || "").trim()).filter(Boolean)
+    )];
+
+    const prices = allProducts.map(p => Number(p.price) || 0);
+    const max = prices.length ? Math.max(...prices) : 0;
+    priceCeiling = Math.max(1000, Math.ceil(max / 1000) * 1000);
+    filters.maxPrice = priceCeiling;
+
+    const range = document.getElementById("priceRange");
+    range.min = 0;
+    range.max = priceCeiling;
+    range.step = 500;
+    range.value = priceCeiling;
+}
+
+function paintFilters() {
+    const catList = document.getElementById("categoryFilter");
+    const catItems = [{ value: "", label: "All" }].concat(
+        filterOptions.categories.map(c => ({ value: c, label: c }))
+    );
+    catList.innerHTML = catItems.map(c => `
+        <li data-category="${esc(c.value)}"
+            class="cursor-pointer hover:text-black transition-colors ${filters.category === c.value ? "text-black font-semibold" : ""}">${esc(c.label)}</li>
+    `).join("");
+
+    document.getElementById("sizeFilter").innerHTML = filterOptions.sizes.map(s => `
+        <button type="button" data-size="${esc(s)}"
+            class="border py-3 text-[9px] tracking-widest uppercase transition-colors ${filters.sizes.has(s) ? "bg-black border-black text-white" : "border-zinc-200 bg-white hover:border-black"}">${esc(s)}</button>
+    `).join("");
+
+    document.getElementById("colorFilter").innerHTML = filterOptions.colors.map(c => {
+        const valid = CSS.supports("color", c);
+        const style = valid ? `background-color:${c}` : "background-color:#a1a1aa";
+        const active = filters.colors.has(c) ? "ring-2 ring-offset-2 ring-black" : "";
+        return `<button type="button" data-color="${esc(c)}" title="${esc(c)}" aria-label="Color ${esc(c)}"
+            class="w-6 h-6 rounded-full border border-zinc-300 hover:scale-105 transition-transform ${active}"
+            style="${esc(style)}"></button>`;
+    }).join("");
+
+    document.getElementById("priceValue").textContent = "₦" + filters.maxPrice.toLocaleString();
+}
+
+async function loadShopProducts() {
+    const params = new URLSearchParams(window.location.search);
+    currentSearch = (params.get("search") || "").trim();
     document.querySelectorAll(".search-input").forEach(input => {
-        input.value = search;
+        input.value = currentSearch;
     });
 
-    productGrid.innerHTML = "";
-    const loading = document.createElement("p");
-    loading.className = "col-span-full text-xs tracking-widest uppercase text-zinc-500";
-    loading.textContent = "Loading products...";
-    productGrid.appendChild(loading);
+    showGridMessage("Loading products...");
 
     try {
-        const url = search
-            ? `${API_BASE}/api/products?search=${encodeURIComponent(search)}`
+        const url = currentSearch
+            ? `${API_BASE}/api/products?search=${encodeURIComponent(currentSearch)}`
             : `${API_BASE}/api/products`;
         const response = await fetch(url);
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.message || "Request failed");
         }
-        const products = result.data || [];
+        allProducts = result.data || [];
 
-        if (products.length === 0) {
-            productGrid.innerHTML = "";
-            const empty = document.createElement("p");
-            empty.className = "col-span-full text-xs tracking-widest uppercase text-zinc-500";
-            empty.textContent = search
-                ? `No products found for "${search}".`
-                : "No products available yet.";
-            productGrid.appendChild(empty);
+        if (allProducts.length === 0) {
+            showGridMessage(currentSearch
+                ? `No products found for "${currentSearch}".`
+                : "No products available yet.");
             return;
         }
 
-        productGrid.innerHTML = products.map(product => `
-            <div>
-                <a href="product.html?id=${product._id}">
-                    <div class="aspect-[3/4] bg-neutral-100 overflow-hidden mb-3">
-                        <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover">
-                    </div>
-                </a>
-                <div class="space-y-1">
-                    <h2 class="text-[10px] tracking-widest text-[#111111] uppercase font-bold leading-tight">${product.name}</h2>
-                    <p class="text-[10px] tracking-widest text-zinc-500 font-bold">₦${product.price ? product.price.toLocaleString() : "N/A"}</p>
-                </div>
-            </div>
-        `).join("");
+        buildFilterOptions();
+        paintFilters();
+        applyFilters();
     } catch (error) {
         console.error("LOAD PRODUCTS ERROR:", error);
-        productGrid.innerHTML = "";
-        const err = document.createElement("p");
-        err.className = "col-span-full text-xs text-red-600";
-        err.textContent = "Could not load products. Please refresh the page.";
-        productGrid.appendChild(err);
+        showGridMessage("Could not load products. Please refresh the page.", true);
     }
 }
+
+// Filter click handlers
+document.getElementById("categoryFilter").addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-category]");
+    if (!li) return;
+    filters.category = li.dataset.category;
+    paintFilters();
+    applyFilters();
+});
+
+document.getElementById("sizeFilter").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-size]");
+    if (!btn) return;
+    const size = btn.dataset.size;
+    if (filters.sizes.has(size)) filters.sizes.delete(size);
+    else filters.sizes.add(size);
+    paintFilters();
+    applyFilters();
+});
+
+document.getElementById("colorFilter").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-color]");
+    if (!btn) return;
+    const color = btn.dataset.color;
+    if (filters.colors.has(color)) filters.colors.delete(color);
+    else filters.colors.add(color);
+    paintFilters();
+    applyFilters();
+});
+
+document.getElementById("priceRange").addEventListener("input", (e) => {
+    filters.maxPrice = Number(e.target.value);
+    document.getElementById("priceValue").textContent = "₦" + filters.maxPrice.toLocaleString();
+    applyFilters();
+});
+
+document.getElementById("clearFilters").addEventListener("click", () => {
+    filters.category = "";
+    filters.sizes.clear();
+    filters.colors.clear();
+    filters.maxPrice = priceCeiling;
+    document.getElementById("priceRange").value = priceCeiling;
+    paintFilters();
+    applyFilters();
+});
 loadShopProducts();
     </script>
     <script src="product.js"></script>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Successful</title>
+    <title>Payment | Starsclothings</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen flex items-center justify-center">
@@ -14,33 +14,56 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
             </svg>
         </div>
-        <h1 class="text-3xl font-bold text-gray-900 mb-4"> Order Placed Successfully! </h1>
-        <p class="text-gray-600 mb-6"> Thank you for your purchase. We've received your order and will begin processing it shortly.</p>
+        <h1 id="title" class="text-3xl font-bold text-gray-900 mb-4"> Confirming your payment...</h1>
+        <p id="paymentMessage" class="text-gray-600 mb-6"> Thank you for your purchase. We've received your order and will begin processing it shortly.</p>
         <div class="bg-gray-100 rounded-lg p-4 mb-8">
             <p class="text-sm text-gray-500">Order Number</p>
             <p id="orderNumber" class="text-xl font-bold text-gray-900"></p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4">
+            <a id="retryLink" href="checkout.html" class="hidden underline text-sm">Back to checkout</a>
             <a href="shop.html" class="flex-1 bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition text-center">
                 Continue Shopping
-            </a>
-            <a href="index.html" class="flex-1 border border-gray-300 py-3 rounded-lg hover:bg-gray-100 transition text-center">
-                Home
             </a>
         </div>
     </div>
 
+        <script src="config.js"></script>
     <script>
-        // Display the saved order number if available
-        const orderNumber = localStorage.getItem("orderNumber");
-        if (orderNumber) {
-            document.getElementById("orderNumber").textContent = orderNumber;
-        } else {
-            document.getElementById("orderNumber").textContent = "#" + Math.floor(Math.random() * 900000 + 100000);
+    (async function () {
+        const params = new URLSearchParams(window.location.search);
+        const reference = params.get("reference") || params.get("trxref");
+        const title = document.getElementById("title");
+        const message = document.getElementById("paymentMessage");
+        const orderEl = document.getElementById("orderNumber");
+        const retry = document.getElementById("retryLink");
+
+        if (!reference) {
+            title.textContent = "No payment found";
+            return;
         }
+        try {
+            const res = await fetch(`${API_BASE}/api/payments/verify/${encodeURIComponent(reference)}`);
+            const data = await res.json();
+            if (data.success) {
+                localStorage.removeItem("cart");
+                localStorage.removeItem("orderNumber");
+                title.textContent = "Payment received";
+                message.textContent = "Thank you for your order.";
+                orderEl.textContent = "Order number: " + data.orderNumber;
+            } else {
+                title.textContent = "Payment not confirmed";
+                message.textContent = "If you were charged, please contact us with your order number.";
+                if (data.orderNumber) orderEl.textContent = "Order number: " + data.orderNumber;
+                retry.classList.remove("hidden");
+            }
+        } catch (error) {
+            console.error("VERIFY ERROR:", error);
+            title.textContent = "Could not check your payment";
+            message.textContent = "Please refresh this page.";
+        }
+    })();
     </script>
-    <script src="cart.js"></script>
-    <script src="checkout.js"></script>
 
 </body>
 </html>

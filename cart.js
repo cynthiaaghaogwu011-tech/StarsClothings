@@ -15,7 +15,7 @@ function displayCart() {
         total += price * Number(item.quantity);
         cartItems.innerHTML += `
             <div class="flex items-center gap-6 bg-white p-4 rounded-lg shadow mb-4">
-                <img src="${item.images[0]}" class="w-24 h-24 object-cover rounded">
+                <img src="${item.images[0] || ' '}" class="w-24 h-24 object-cover rounded">
                 <div class="flex-1">
                     <h2 class="text-xl font-bold">${item.name}</h2>
                     <p class="text-sm text-zinc-500">Size: ${item.size || "-"} | Color: ${item.color || "-"}</p>
