@@ -42,7 +42,7 @@ app.use(express.json({ limit: "20kb"}));
 app.post("/api/orders", orderLimiter);     
 app.use("/api/payments/initialize", orderLimiter);
 app.use("/api/payments/verify", orderLimiter);    
-app.use("/api/contact", contactLimiter);
+app.post("/api/contact", contactLimiter);
 
 app.use("/api/payments", paymentRoutes);
 app.use('/api/contact', contactRoutes);

@@ -21,12 +21,12 @@
 </head>
 <body class="bg-[#09090b] text-zinc-400 font-sans antialiased flex min-h-screen">
     <!-- 1. Left Sidebar -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-brand-950 border-r border-zinc flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-brand-950 border-r border-zinc-800 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
         <div class="flex flex-col">
             <!-- Brand Area -->
-            <div class="h-16 px-6 border-b border-brand-border flex items-center justify-between">
+            <div class="h-16 px-6 border-b border-zinc-800 flex items-center justify-between">
                 <span class="font-mono text-sm font-bold tracking-wider uppercase text-white">STARSCLOTHING ADMIN</span>
-                <button onclick="toggleSidebar()" class="lg:hidden text-brand-textMuted hover:text-white">
+                <button onclick="toggleSidebar()" class="lg:hidden text-zinc-500 hover:text-white">
                     <!-- Icon: Close 'X' -->
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -151,8 +151,7 @@
                             </div>
                         </div>
                         <div class="text-left sm:text-right font-mono text-[10px] text-brand-textMuted space-y-0.5">
-                            <span class="block">Oct 14, 2023, 10:42 AM</span>
-                            <span class="block text-brand-textMuted/70">(2 hours ago)</span>
+                            <span id="view-date" class="block"></span>
                         </div>
                     </div>
                     <!-- Main Text content container -->
@@ -193,9 +192,7 @@
     </div>
 
     <script>
-        const API_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-     ? "http://localhost:3000"
-     : "https://starsclothings.onrender.com";
+        const API_BASE = "https://starsclothings.onrender.com";
         const token = localStorage.getItem("adminToken");
         if (!token) {
             window.location.href = "login.html";
@@ -316,6 +313,12 @@
             const viewPanel = document.getElementById("message-view");
             viewPanel.classList.remove("hidden");
             viewPanel.classList.add("flex");
+            const dateEl = document.getElementById("view-date");
+            if (dateEl) {
+                dateEl.innerText = contact.createdAt
+                ? new Date(contact.createdAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })
+            : "";
+            }
         }
 
         document.getElementById("delete-contact-button").addEventListener("click", async() => {
@@ -381,7 +384,11 @@
 
             console.log(result);
         }
-        getContacts();
+        getContacts().catch(error => {
+            console.error("LOAD CONTACTS ERROR:", error);
+            document.getElementById("contact-list").innerHTML =
+            `<p class="p-5 text-xs text-red-500">Could not load messages: ${escapeHtml(error.message)}</p>`;
+        });
 
         document.getElementById("unread-filter").addEventListener("click", () => {
             currentFilter = "unread";
