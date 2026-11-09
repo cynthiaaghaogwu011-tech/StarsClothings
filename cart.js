@@ -57,6 +57,7 @@ function removeItem(index) {
 if (document.getElementById("cartItems")) {
     displayCart();
 }
+updateCartCount();
 function showCartMessage(message) {
     const cartMessage = document.getElementById("cartMessage");
     if (!cartMessage) return;
@@ -80,7 +81,7 @@ function updateCartCount() {
         cartCount.textContent = totalItems;
     }
 }
-
+updateCartCount();
 //This code makes the button only work when input field is filled correctly (4 some reason it doesnt move from cart.)
 const checkoutBtn = document.getElementById("checkoutBtn");
 if (checkoutBtn) {
