@@ -133,7 +133,7 @@ async function loadRecommendedProducts(currentProductId) {
             <div>
                 <a href="product.html?id=${product._id}">
                     <div class="aspect-[3/4] bg-neutral-100 overflow-hidden mb-3">
-                        <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover">
+                        <img src="${product.images?.[0] || ''}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover">
                     </div>
                 </a>
                 <div class="space-y-1">

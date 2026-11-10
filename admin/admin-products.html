@@ -60,7 +60,7 @@
         </div>
 
         <div class="p-4 border-t border-zinc-800">
-            <a href="#" class="flex items-center space-x-3 text-zinc-500 hover:text-red-400 px-4 py-3 transition-all text-sm">
+            <a href="#" onclick="logout(event)" class="flex items-center space-x-3 text-zinc-500 hover:text-red-400 px-4 py-3 transition-all text-sm">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                 <span>Logout</span>
             </a>
@@ -180,67 +180,7 @@
                             <th class="px-6 py-4 font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="productTableBody" class="divide-y divide-zinc-800">
-                        <!-- Product Row 1 -->
-                        <tr class="hover:bg-zinc-800/30 transition-colors group">
-                            <td class="px-6 py-4">
-                                <div class="flex items-center space-x-4">
-                                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=100&q=80" alt="Hoodie" class="w-10 h-10 rounded bg-zinc-800 object-cover">
-                                    <span class="text-white font-medium">Cosmic Heavyweight Hoodie</span>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 text-xs">Outerwear</td>
-                            <td class="px-6 py-4 text-white font-medium">$85.00</td>
-                            <td class="px-6 py-4 text-xs text-zinc-300">42 Units</td>
-                            <td class="px-6 py-4">
-                                <span class="px-2.5 py-0.5 text-[10px] rounded-full bg-emerald-500/10 text-emerald-500 uppercase font-bold">In Stock</span>
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <button class="text-zinc-500 hover:text-white transition-colors mr-3">Edit</button>
-                                <button class="text-zinc-500 hover:text-red-500 transition-colors">Delete</button>
-                            </td>
-                        </tr>
-
-                        <!-- Product Row 2 -->
-                        <tr class="hover:bg-zinc-800/30 transition-colors group">
-                            <td class="px-6 py-4">
-                                <div class="flex items-center space-x-4">
-                                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=100&q=80" alt="Tee" class="w-10 h-10 rounded bg-zinc-800 object-cover">
-                                    <span class="text-white font-medium">Minimalist Graphic Tee</span>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 text-xs">Tees</td>
-                            <td class="px-6 py-4 text-white font-medium">$45.00</td>
-                            <td class="px-6 py-4 text-xs text-zinc-300">8 Units</td>
-                            <td class="px-6 py-4">
-                                <span class="px-2.5 py-0.5 text-[10px] rounded-full bg-amber-500/10 text-amber-500 uppercase font-bold">Low Stock</span>
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <button class="text-zinc-500 hover:text-white transition-colors mr-3">Edit</button>
-                                <button class="text-zinc-500 hover:text-red-500 transition-colors">Delete</button>
-                            </td>
-                        </tr>
-
-                        <!-- Product Row 3 -->
-                        <tr class="hover:bg-zinc-800/30 transition-colors group">
-                            <td class="px-6 py-4">
-                                <div class="flex items-center space-x-4">
-                                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=100&q=80" alt="Cap" class="w-10 h-10 rounded bg-zinc-800 object-cover">
-                                    <span class="text-white font-medium">Washed Cotton Cap</span>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 text-xs">Accessories</td>
-                            <td class="px-6 py-4 text-white font-medium">$30.00</td>
-                            <td class="px-6 py-4 text-xs text-zinc-300">0 Units</td>
-                            <td class="px-6 py-4">
-                                <span class="px-2.5 py-0.5 text-[10px] rounded-full bg-red-500/10 text-red-500 uppercase font-bold">Out of Stock</span>
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <button class="text-zinc-500 hover:text-white transition-colors mr-3">Edit</button>
-                                <button class="text-zinc-500 hover:text-red-500 transition-colors">Delete</button>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <tbody id="productTableBody" class="divide-y divide-zinc-800"></tbody>
                 </table>
             </div>
 
@@ -259,7 +199,28 @@
     <!-- Mobile Sidebar Toggle Script -->
     <script>
         const API_BASE = 'https://starsclothings.onrender.com';
-
+        const token = localStorage.getItem("adminToken");
+        if (!token) {
+            window.location.href = "login.html";
+        }
+        // Sends the admin token; sends you to login if it's missing or expired
+async function adminFetch(path, options = {}) {
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+        window.location.href = "login.html";
+        throw new Error("No token");
+    }
+    const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` }
+    });
+    if (response.status === 401) {
+        localStorage.removeItem("adminToken");
+        window.location.href = "login.html";
+        throw new Error("Session expired");
+    }
+    return response;
+}
         let allProducts = [];
         let editingProductId = null;
 
@@ -410,6 +371,12 @@ const rows = allProducts.map(product => `
             document.getElementById('product-form-container').classList.add('hidden');
             loadProducts();
             });
+            function logout(event) {
+    event.preventDefault();
+    if (!confirm("Are you sure you want to log out?")) return;
+    localStorage.removeItem("adminToken");
+    window.location.href = "login.html";
+}
     </script>
 </body>
 </html>
