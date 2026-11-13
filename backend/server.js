@@ -9,7 +9,9 @@ const allowedOrigins = [
   'http://localhost:5500',
   'http://127.0.0.1:5500',
   'https://glowing-cuchufli-4f0f97.netlify.app',
-  'https://starsclothings.netlify.app'
+  'https://starsclothings.netlify.app',
+  'https://starzclothings.com',
+  'https://www.starzclothings.com'
 ];
 const connectDB = require('./config/db');
 const contactRoutes = require("./routes/contactRoutes");
