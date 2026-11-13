@@ -68,7 +68,7 @@ const sendReply = async (req, res) => {
 
     //Use the same Resend setup and "from" address as your createContact email
     const { error } = await resend.emails.send({
-      from: "StarsClothings <onboarding@resend.dev>",
+      from: "Stars Clothing <no-reply@starzclothings.com>",
       to: contact.email,
       subject: "Re: Your inquiry to StarsClothings",
       text: message
