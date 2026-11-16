@@ -83,6 +83,8 @@ The frontend is deployed on Netlify, and the backend is hosted on Render. MongoD
 GitHub: https://github.com/cynthiaaghaogwu011-tech
 
 
+## License
+
 Copyright (c) 2026 Cynthia Aghaogwu. All rights reserved.
 
 This source code is made publicly available for viewing and evaluation
