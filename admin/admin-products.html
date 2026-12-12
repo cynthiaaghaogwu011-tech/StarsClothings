@@ -142,7 +142,7 @@
     </div>
 </section>
 
-        <div class="p-8">
+        <div class="p-8 space-y-8">
             
             <!-- FILTER & SEARCH BAR -->
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
@@ -168,16 +168,16 @@
             </div>
 
             <!-- PRODUCT TABLE -->
-            <div class="bg-zinc-900/20 border border-zinc-800 rounded-xl overflow-hidden">
-                <table class="w-full text-left text-sm">
+            <div class="bg-zinc-900/20 border border-zinc-800 rounded-xl overflow-x-auto min-w-[640px]">
+                <table class="w-full text-left text-sm overflow-x-auto table-fixed">
                     <thead>
                         <tr class="text-zinc-500 text-[10px] uppercase tracking-[0.2em] bg-zinc-900/50">
-                            <th class="px-6 py-4 font-semibold">Product</th>
-                            <th class="px-6 py-4 font-semibold">Category</th>
-                            <th class="px-6 py-4 font-semibold">Price</th>
-                            <th class="px-6 py-4 font-semibold">Stock</th>
-                            <th class="px-6 py-4 font-semibold">Status</th>
-                            <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                            <th class="px-2 md:px-6 py-4 md:text-sm font-semibold">Product</th>
+                            <th class="px-2 md:px-6 py-4 md:text-sm font-semibold">Category</th>
+                            <th class="px-2 md:px-6 py-4 md:px-2 font-semibold">Price</th>
+                            <th class="px-2 md:px-6 py-4 md:px-2 font-semibold">Stock</th>
+                            <th class="px-2 md:px-6 py-4 md:px-2 font-semibold">Status</th>
+                            <th class="px-2 md:px-6 py-4 md:px-2 font-semibold text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="productTableBody" class="divide-y divide-zinc-800"></tbody>
@@ -244,23 +244,25 @@ async function adminFetch(path, options = {}) {
 
 const rows = allProducts.map(product => `
     <tr class="hover:bg-zinc-800/30 transition-colors group">
-        <td class="px-6 py-4">
-            <div class="flex items-center space-x-4">
-                <img src="${esc((product.images && product.images[0]) || "")}" alt="${esc(product.name)}" class="w-10 h-10 rounded bg-zinc-800 object-cover">
+        <td class="px-2 md:px-6 py-4">
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <img src="${esc((product.images && product.images[0]) || "")}" alt="${esc(product.name)}" class="w-8 h-8 md:w-10 md:h-10 shrink-0 rounded bg-zinc-800 object-cover">
                 <span class="text-white font-medium">${esc(product.name)}</span>
             </div>
         </td>
-        <td class="px-6 py-4 text-xs">${esc(product.category)}</td>
-        <td class="px-6 py-4 text-white font-medium">₦${Number(product.price).toLocaleString()}</td>
-        <td class="px-6 py-4 text-xs text-zinc-300">${Number(product.stock)} Units</td>
-        <td class="px-6 py-4">
-            <span class="px-2.5 py-0.5 text-[10px] rounded-full ${product.isAvailable ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"} uppercase font-bold">
+        <td class="px-2 md:px-6 py-4 text-xs px-6 break-words">${esc(product.category)}</td>
+        <td class="px-2 md:px-6 py-4 text-white font-medium md:py-4 md:text-sm">₦${Number(product.price).toLocaleString()}</td>
+        <td class="px-2 md:px-6 py-4 text-xs text-zinc-300">${Number(product.stock)} Units</td>
+        <td class="px-2 md:px-6 py-4">
+            <span class="px-2.5 py-0.5 text-[10px] rounded-full break-word ${product.isAvailable ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"} uppercase font-bold">
                 ${product.isAvailable ? "Available" : "Unavailable"}
             </span>
         </td>
-        <td class="px-6 py-4 text-right">
-            <button class="px-2.5 py-0.5 text-[10px] rounded-full bg-slate-500/10 text-zinc-500 uppercase font-bold" onclick="editProduct('${esc(product._id)}')">Edit</button>
-            <button class="px-2.5 py-0.5 text-[10px] rounded-full bg-red-500/10 text-red-500 uppercase font-bold" onclick="deleteProduct('${esc(product._id)}')">Delete</button>
+        <td class="px-2 md:px-6 py-4 text-right">
+            <div class="flex flex-col md:flex-row gap-1">
+                <button class="px-2.5 py-0.5 text-[10px] rounded-full bg-slate-500/10 text-zinc-500 uppercase font-bold" onclick="editProduct('${esc(product._id)}')">Edit</button>
+                <button class="px-2.5 py-0.5 text-[10px] rounded-full bg-red-500/10 text-red-500 uppercase font-bold" onclick="deleteProduct('${esc(product._id)}')">Delete</button>
+            </div>
         </td>
     </tr>
 `);

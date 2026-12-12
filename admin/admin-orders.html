@@ -119,15 +119,15 @@
                 </div>
                 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
+                    <table class="w-full text-left text-sm ">
                         <thead>
                             <tr class="text-zinc-500 text-[10px] uppercase tracking-[0.2em] bg-zinc-900/50">
-                                <th class="px-6 py-4 font-semibold">Order ID</th>
-                                <th class="px-6 py-4 font-semibold">Date</th>
-                                <th class="px-6 py-4 font-semibold">Customer</th>
-                                <th class="px-6 py-4 font-semibold">Total</th>
-                                <th class="px-6 py-4 font-semibold">Status</th>
-                                <th class="px-6 py-4 font-semibold text-right">Action</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold">Order ID</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold">Date</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold">Customer</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold">Total</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold">Status</th>
+                                <th class="px-2 md:px-6 py-4 font-semibold text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody id="orderTableBody" class="divide-y divide-zinc-800">
@@ -242,19 +242,19 @@ async function loadOrders() {
             body.innerHTML = orders.map(order => {
                 const paid = order.paymentStatus === "paid";
                 return `
-                <tr class="hover:bg-zinc-800/20 transition-colors">
-                    <td class="px-6 py-4 text-white font-mono text-xs">${esc(order.orderNumber)}</td>
-                    <td class="px-6 py-4 text-xs">${new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
-                    <td class="px-6 py-4">
+                <tr class="hover:bg-zinc-800/20 transition-colors group">
+                    <td class="px-2 md:px-6 py-4 text-white font-mono text-xs break-all">${esc(order.orderNumber)}</td>
+                    <td class="px-2 md:px-6 py-4 text-xs">${new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
+                    <td class="px-2 md:px-6 py-4">
                         <div class="text-sm text-white">${esc(order.fullName)}</div>
-                        <div class="text-[10px] text-zinc-500">${esc(order.email)}</div>
+                        <div class="text-[10px] text-zinc-500 break-words">${esc(order.email)}</div>
                     </td>
-                    <td class="px-6 py-4 text-white font-medium">₦${Number(order.totalAmount).toLocaleString()}</td>
-                    <td class="px-6 py-4">
+                    <td class="px-2 md:px-6 py-4 text-white font-medium text-xs md:text-sm">₦${Number(order.totalAmount).toLocaleString()}</td>
+                    <td class="px-2 md:px-6 py-4">
                         <span class="px-2.5 py-1 text-[10px] rounded-full ${statusColors[order.status] || "bg-zinc-500/10 text-zinc-500"} uppercase font-bold">${esc(order.status)}</span>
                         <div class="text-[10px] mt-1 ${paid ? "text-emerald-500" : "text-amber-500"} uppercase">${paid ? "Paid" : "Unpaid"}</div>
                     </td>
-                    <td class="px-6 py-4 text-right">
+                    <td class="px-2 md:px-6 py-4 text-right">
                         <button onclick="viewOrderDetails('${esc(order._id)}')" class="text-zinc-500 hover:text-white text-xs font-medium">Details</button>
                     </td>
                 </tr>`;
