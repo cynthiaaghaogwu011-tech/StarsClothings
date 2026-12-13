@@ -2,7 +2,6 @@ const crypto = require("crypto");
 const Order = require("../models/order");
 
 const PAYSTACK_BASE = "https://api.paystack.co";
-const REUSE_MINUTES = 30;
 const secretKey = () => process.env.PAYSTACK_SECRET_KEY;
 
 // Reference looks like "SC-A1B2C3-ab12cd". The order number is the first two parts.
@@ -49,19 +48,7 @@ const initializePayment = async (req, res) => {
         if (order.paymentStatus === "paid") {
             return res.status(400).json({ success: false, message: "This order is already paid" });
         }
-        if (
-            order.paymentStatus === "unpaid" &&
-            order.paymentUrl &&
-            order.paymentReference &&
-            order.paymentInitializedAt &&
-            Date.now() - order.paymentInitializedAt.getTime() < REUSE_MINUTES * 60 * 1000
-        ) {
-            return res.status(200).json({
-            success: true,
-            authorization_url: order.paymentUrl,
-            reference: order.paymentReference
-        });
-    }
+
         // New reference for every attempt, so a retry after an abandoned payment works
         const reference = `${order.orderNumber}-${crypto.randomBytes(3).toString("hex")}`;
 
@@ -86,15 +73,10 @@ const initializePayment = async (req, res) => {
             return res.status(502).json({ success: false, message: "Could not start payment. Please try again." });
         }
 
-        await Order.updateOne(
-            { _id: order._id, paymentStatus: { $ne: "paid" } },
-            {
-                paymentReference: reference,
-                paymentStatus: "unpaid",
-                paymentUrl: result.data.authorization_url,
-                paymentInitializedAt: new Date()
-            }
-        );
+        order.paymentReference = reference;
+        order.paymentStatus = "unpaid";
+        await order.save();
+
         res.status(200).json({
             success: true,
             authorization_url: result.data.authorization_url,
