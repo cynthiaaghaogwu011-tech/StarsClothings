@@ -29,6 +29,8 @@ const orderSchema = new Schema({
         default: 'unpaid'
     },
     paymentReference: { type: String },
+    paymentUrl: { type: String },
+    paymentInitializedAt: { type: Date },
     paidAt: { type: Date },
     orderNumber: { type: String, required: true, unique: true }
 }, { timestamps: true });
