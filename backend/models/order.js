@@ -18,6 +18,9 @@ const orderSchema = new Schema({
     address: { type: String, required: true, trim: true },
     items: { type: [orderItemSchema], required: true },
     totalAmount: { type: Number, required: true },
+    subtotal: { type: Number },
+    deliveryFee: { type: Number },
+    location: { type: String },
     status: {
         type: String,
         enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled'],

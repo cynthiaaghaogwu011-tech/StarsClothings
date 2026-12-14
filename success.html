@@ -48,6 +48,8 @@
             if (data.success) {
                 localStorage.removeItem("cart");
                 localStorage.removeItem("orderNumber");
+                sessionStorage.removeItem("pendingOrderNumber");
+                sessionStorage.removeItem("pendingFingerprint");
                 title.textContent = "Payment received";
                 message.textContent = "Thank you for your order.";
                 orderEl.textContent = "Order number: " + data.orderNumber;

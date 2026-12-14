@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const Order = require("../models/order");
+const Product = require("../models/product.js");
 
 const PAYSTACK_BASE = "https://api.paystack.co";
 const REUSE_MINUTES = 30;
@@ -31,6 +32,17 @@ const confirmPayment = async (tx) => {
         { paymentStatus: "paid", paidAt: new Date(), paymentReference: tx.reference },
         { new: true }
     );
+    if (updated) {
+        for (const item of updated.items) {
+            const r = await Product.updateOne(
+                { _id: item.productId, stock: { $gte: item.quantity } },
+                { $inc: { stock: -item.quantity } }
+            );
+            if (r.modifiedCount === 0) {
+                console.error("STOCK PROBLEM after payment:", updated.orderNumber, item.name);
+            }
+        }
+    }
     return updated || order; // already paid by the other route
 };
 

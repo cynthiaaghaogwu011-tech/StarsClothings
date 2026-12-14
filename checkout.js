@@ -1,4 +1,18 @@
-console.log("checkout.js NEW VERSION loaded");
+const FEES = { "Kano": 7000, "Other northern states": 7000, "Lagos": 8000, "Within Abuja": 4500, "Rest of Nigeria": 5000 };
+const locationSelect = document.getElementById("location");
+const updateTotals = () => {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const fee = FEES[locationSelect.value];
+    const feeEl = document.getElementById("deliveryFeeDisplay");
+    const totalEl = document.getElementById("orderTotalDisplay");
+    if (feeEl) feeEl.textContent = fee === undefined ? "Select a location" : `₦${fee.toLocaleString()}`;
+    if (totalEl) totalEl.textContent = `₦${(subtotal + (fee || 0)).toLocaleString()}`;
+};
+if (locationSelect) {
+    locationSelect.addEventListener("change", updateTotals);
+    updateTotals();
+}
 const placeOrderBtn = document.getElementById("placeOrderBtn");
 if (placeOrderBtn) {
     placeOrderBtn.addEventListener("click", async (e) => {
@@ -12,6 +26,7 @@ if (placeOrderBtn) {
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim().replace(/[\s-()]/g, "");
         const address = document.getElementById("address").value.trim();
+        const deliverylocation = document.getElementById("location").value;
 
         const namePattern = /^[A-Za-z][A-Za-z\s'.-]{1,}$/;
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -36,6 +51,10 @@ if (placeOrderBtn) {
             showCartMessage("Please enter your full delivery address.");
             return;
         }
+        if (!deliverylocation) {
+            showCartMessage("Please choose a delivery location.");
+            return;
+        }
         const items = cart.map(item => ({
             productId: item._id,
             name: item.name,
@@ -45,22 +64,32 @@ if (placeOrderBtn) {
             color: item.color,
             quantity: item.quantity
         }));
-                try {
+        try {
             placeOrderBtn.disabled = true;
             placeOrderBtn.textContent = "Placing order...";
 
-            const payload = { fullName, email, phone, address, items };
-            const response = await fetch(`${API_BASE}/api/orders`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-            if (!response.ok) {
-                const err = await response.json();
-                throw new Error(err.message || "Order failed");
+            const fingerprint = JSON.stringify({ fullName, email, phone, address, items, deliverylocation });
+            let orderNumber = null;
+            if (sessionStorage.getItem("pendingFingerprint") === fingerprint) {
+                orderNumber = sessionStorage.getItem("pendingOrderNumber");
             }
-            const result = await response.json();
-            const orderNumber = result.data.orderNumber;
+
+            if (!orderNumber) {
+                const payload = { fullName, email, phone, address, items, location: deliverylocation };
+                const response = await fetch(`${API_BASE}/api/orders`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.message || "Order failed");
+                }
+                const result = await response.json();
+                orderNumber = result.data.orderNumber;
+                sessionStorage.setItem("pendingOrderNumber", orderNumber);
+                sessionStorage.setItem("pendingFingerprint", fingerprint);
+            }
 
             placeOrderBtn.textContent = "Redirecting to payment...";
             const payResponse = await fetch(`${API_BASE}/api/payments/initialize`, {
@@ -84,3 +113,10 @@ if (placeOrderBtn) {
         }
     });
 }
+
+window.addEventListener("pageshow", () => {
+    if (placeOrderBtn) {
+        placeOrderBtn.disabled = false;
+        placeOrderBtn.textContent = "Place Order";
+    }
+});

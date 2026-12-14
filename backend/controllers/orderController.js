@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const Order = require('../models/order');
-const Product = require('../models/product');
+const Product = require('../models/product.js');
+const { getDeliveryFee } = require('../config/deliveryFees');
 
 // Random, so two customers ordering at the same moment can't get the same number
 const generateOrderNumber = () =>
@@ -8,7 +9,7 @@ const generateOrderNumber = () =>
 
 const createOrder = async (req, res) => {
     try {
-        const { fullName, email, phone, address, items } = req.body;
+        const { fullName, email, phone, address, items, location } = req.body;
         
         const isText = (v) => typeof v === "string";
         if (![fullName, email, phone, address].every(isText)) {
@@ -34,13 +35,22 @@ const createOrder = async (req, res) => {
         if (addr.length < 10 || addr.length > 300) {
             return res.status(400).json({ success: false, message: "Please enter a valid delivery address" });
         }
-
+        const deliveryFee = getDeliveryFee(location);
+        if (deliveryFee === null) {
+            return res.status(400).json({ success: false, message: "Please choose a valid delivery location" });
+        }
+        if (!Array.isArray(items) || items.length === 0 || items.length > 50) {
+            return res.status(400).json({ success: false, message: "Your cart is empty" });
+        }
         const orderItems = [];
-        let totalAmount = 0;
+        let subtotal = 0;
 
         for (const item of items) {
+            if (!item || typeof item !== "object") {
+                return res.status(400).json({ success: false, message: "Invalid cart item" });
+            }
             const quantity = Number(item.quantity);
-            if (!Number.isInteger(quantity) || quantity < 1) {
+            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
                 return res.status(400).json({ success: false, message: "Invalid quantity" });
             }
 
@@ -58,9 +68,7 @@ const createOrder = async (req, res) => {
                     return res.status(400).json({ success: false, message: `Invalid color for ${product.name}` });
                 }
             }
-            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-                return res.status(400).json({ success: false, message: "Invalid quantity" });
-            }
+            
             orderItems.push({
                 productId: product._id,
                 name: product.name,
@@ -70,7 +78,7 @@ const createOrder = async (req, res) => {
                 color: item.color,
                 quantity
             });
-            totalAmount += product.price * quantity;
+            subtotal += product.price * quantity;
         }
 
         const order = await Order.create({
@@ -79,7 +87,10 @@ const createOrder = async (req, res) => {
             phone: tel,
             address: addr,
             items: orderItems,
-            totalAmount,
+            subtotal,
+            deliveryFee,
+            location,
+            totalAmount: subtotal + deliveryFee,
             orderNumber: generateOrderNumber()
         });
 
