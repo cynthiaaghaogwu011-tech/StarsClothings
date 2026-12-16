@@ -38,4 +38,5 @@ const orderSchema = new Schema({
     orderNumber: { type: String, required: true, unique: true }
 }, { timestamps: true });
 
+orderSchema.index({ createdAt: -1 });
 module.exports = mongoose.model('Order', orderSchema);

@@ -105,13 +105,59 @@ const createOrder = async (req, res) => {
     
 };
 
-// GET /api/orders (admin only)
+// GET /api/orders?page=1&limit=20&paymentStatus=paid (admin only)
 const getOrders = async (req, res) => {
     try {
-        const orders = await Order.find().sort({ createdAt: -1 });
-        res.status(200).json({ success: true, data: orders });
+        const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+        const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+        const filter = {};
+        if (["paid", "unpaid", "failed"].includes(req.query.paymentStatus)) {
+            filter.paymentStatus = req.query.paymentStatus;
+        }
+        const [orders, total] = await Promise.all([
+            Order.find(filter)
+                .sort({ createdAt: -1 })
+                .skip((page - 1) * limit)
+                .limit(limit),
+            Order.countDocuments(filter)
+        ]);
+        res.status(200).json({
+            success: true,
+            data: orders,
+            pagination: { page, limit, total, totalPages: Math.ceil(total / limit) }
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: 'Server error' });
+    }
+};
+
+// GET /api/orders/stats (admin only)
+const getOrderStats = async (req, res) => {
+    try {
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+
+        const [pendingCount, completedToday, revenueResult] = await Promise.all([
+            Order.countDocuments({ paymentStatus: "paid", status: "pending" }),
+            Order.countDocuments({ status: "delivered", updatedAt: { $gte: startOfToday } }),
+            Order.aggregate([
+                { $match: { paymentStatus: "paid", paidAt: { $gte: sevenDaysAgo } } },
+                { $group: { _id: null, total: { $sum: "$totalAmount" } } }
+            ])
+        ]);
+
+        res.status(200).json({
+            success: true,
+            data: {
+                pendingCount,
+                completedToday,
+                revenueLast7Days: revenueResult.length ? revenueResult[0].total : 0
+            }
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Server error" });
     }
 };
 
@@ -154,6 +200,7 @@ const updateOrderStatus = async (req, res) => {
 module.exports = {
     createOrder,
     getOrders,
+    getOrderStats,
     getOrderById, 
     updateOrderStatus 
 };
