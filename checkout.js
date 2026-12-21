@@ -26,6 +26,7 @@ if (placeOrderBtn) {
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim().replace(/[\s-()]/g, "");
         const address = document.getElementById("address").value.trim();
+        const deliveryNote = document.getElementById("deliveryNote").value.trim();
         const deliverylocation = document.getElementById("location").value;
 
         const namePattern = /^[A-Za-z][A-Za-z\s'.-]{1,}$/;
@@ -68,14 +69,14 @@ if (placeOrderBtn) {
             placeOrderBtn.disabled = true;
             placeOrderBtn.textContent = "Placing order...";
 
-            const fingerprint = JSON.stringify({ fullName, email, phone, address, items, deliverylocation });
+            const fingerprint = JSON.stringify({ fullName, email, phone, address, items, deliverylocation, deliveryNote });
             let orderNumber = null;
             if (sessionStorage.getItem("pendingFingerprint") === fingerprint) {
                 orderNumber = sessionStorage.getItem("pendingOrderNumber");
             }
 
             if (!orderNumber) {
-                const payload = { fullName, email, phone, address, items, location: deliverylocation };
+                const payload = { fullName, email, phone, address, items, location: deliverylocation, deliveryNote };
                 const response = await fetch(`${API_BASE}/api/orders`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

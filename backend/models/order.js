@@ -21,6 +21,7 @@ const orderSchema = new Schema({
     subtotal: { type: Number },
     deliveryFee: { type: Number },
     location: { type: String },
+    deliveryNote: { type: String, trim: true, maxlength: 300 },
     status: {
         type: String,
         enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled'],

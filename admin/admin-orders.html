@@ -376,6 +376,10 @@
             <span class="text-zinc-500">Address:</span>
             <span id="modalAddress"></span>
           </p>
+          <p>
+            <span class="text-zinc-500">Delivery note</span>
+            <span id="modalDeliveryNote"></span>
+          </p>
         </div>
         <div
           id="modalItemsList"
@@ -560,6 +564,7 @@
           document.getElementById("modalFullName").textContent = order.fullName;
           document.getElementById("modalEmail").textContent = order.email;
           document.getElementById("modalAddress").textContent = order.address;
+          document.getElementById("modalDeliveryNote").textContent = order.deliveryNote || "None";
           document.getElementById("modalTotal").textContent =
             "₦" + order.totalAmount.toLocaleString();
           document.getElementById("modalStatusSelect").value = order.status;
