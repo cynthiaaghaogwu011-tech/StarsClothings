@@ -21,6 +21,7 @@ const orderRoutes = require('./routes/orderRoutes');
 const helmet = require("helmet"); //Helmet is a collection of middleware functions that help secure my Express application by settling various HTTP headers. 
 const paymentRoutes = require("./routes/paymentRoutes");
 const { orderLimiter, contactLimiter } = require("./middleware/rateLimiter.js");
+const sitemapRoutes = require("./routes/sitemapRoutes");
 
 const app = express();
 app.set("trust proxy", 1);
@@ -54,6 +55,7 @@ app.use(["/api/orders", "/api/payments"], (req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
 });
+app.use("/", sitemapRoutes);
 app.use('/api/orders', orderRoutes);
 app.use((err, req, res, next) => {
     console.error("UNHANDLED ERROR:", err.message);
