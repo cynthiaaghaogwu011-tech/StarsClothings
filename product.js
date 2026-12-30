@@ -33,6 +33,48 @@ function renderOptions(product) {
       .join("");
   }
 }
+
+function setSeo(product) {
+    const url = `https://starzclothings.com/product.html?id=${product._id}`;
+    const desc = (product.description || "").slice(0, 155);
+    document.title = `${product.name} | StarzClothings`;
+
+    const upsert = (selector, tag, attrs) => {
+        let el = document.head.querySelector(selector);
+        if (!el) {
+            el = document.createElement(tag);
+            document.head.appendChild(el);
+        }
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    };
+    upsert('meta[name="description"]', "meta", { name: "description", content: desc });
+    upsert('link[rel="canonical"]', "link", { rel: "canonical", href: url });
+    upsert('meta[property="og:title"]', "meta", { property: "og:title", content: product.name });
+    upsert('meta[property="og:description"]', "meta", { property: "og:description", content: desc });
+    upsert('meta[property="og:image"]', "meta", { property: "og:image", content: (product.images && product.images[0]) || "" });
+    upsert('meta[property="og:url"]', "meta", { property: "og:url", content: url });
+
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        image: product.images || [],
+        description: product.description || "",
+        category: product.category,
+        offers: {
+            "@type": "Offer",
+            url,
+            priceCurrency: "NGN",
+            price: String(product.price),
+            availability: product.isAvailable
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock"
+        }
+    });
+    document.head.appendChild(ld);
+}
 if (document.getElementById("productName")) {
   (async function () {
     const params = new URLSearchParams(window.location.search);
@@ -52,6 +94,7 @@ if (document.getElementById("productName")) {
         product.description;
       loadRecommendedProducts(product._id);
       document.getElementById("productCategory").textContent = product.category;
+      setSeo(product);
       document.getElementById("main-product-image").src = product.images[0];
       const thumbnailRow = document.getElementById("thumbnail-row");
       thumbnailRow.innerHTML = "";
